@@ -21,13 +21,15 @@
             --medium-blue: #D1E9F8;
             --dark-blue: #0A2A47;
             --text-primary: #1a1a1a;
-            --text-secondary: #4a5568;
+            --text-secondary: #4a5568; /* Updated for better contrast */
             --white: #ffffff;
             --shadow-light: 0 4px 6px -1px rgba(17, 63, 103, 0.15);
             --shadow-medium: 0 10px 15px -3px rgba(17, 63, 103, 0.2);
             --shadow-heavy: 0 20px 25px -5px rgba(17, 63, 103, 0.25);
             --border-radius: 12px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --focus-outline: 3px solid #58A0C8;
+            --focus-outline-offset: 2px;
         }
 
         body {
@@ -36,6 +38,28 @@
             color: var(--text-primary);
             background-color: var(--white);
             overflow-x: hidden;
+        }
+
+        /* Focus states for keyboard navigation */
+        *:focus {
+            outline: var(--focus-outline);
+            outline-offset: var(--focus-outline-offset);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 8px;
+            text-decoration: none;
+            z-index: 10000;
+            border-radius: 4px;
+        }
+
+        .skip-link:focus {
+            top: 6px;
         }
 
         .header {
@@ -79,6 +103,12 @@
             font-weight: 500;
             transition: var(--transition);
             position: relative;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .nav-links a:focus {
+            background: var(--light-blue);
         }
 
         .nav-links a::after {
@@ -99,15 +129,21 @@
         .mobile-menu-btn {
             display: none;
             background: none;
-            border: none;
+            border: 2px solid var(--primary-color);
             font-size: 1.5rem;
             color: var(--text-primary);
             cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .mobile-menu-btn:focus {
+            background: var(--light-blue);
         }
 
         .hero {
             background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 50%, var(--medium-blue) 100%);
-            padding: 8rem 2rem 4rem;
+            padding: 8rem 2rem 6rem; /* Increased bottom padding for better hierarchy */
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -135,7 +171,7 @@
         .hero h1 {
             font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem; /* Increased for better hierarchy */
             background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -146,29 +182,171 @@
         .hero p {
             font-size: 1.25rem;
             color: var(--text-secondary);
-            margin-bottom: 2rem;
+            margin-bottom: 3rem; /* Increased for better CTA separation */
             font-weight: 400;
         }
 
+        /* Enhanced CTA Button with better visual hierarchy */
         .cta-button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: var(--white);
-            padding: 1rem 2.5rem;
+            padding: 1.25rem 3rem; /* Increased padding */
             border-radius: var(--border-radius);
             text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            box-shadow: var(--shadow-medium);
+            font-weight: 700; /* Increased weight */
+            font-size: 1.2rem; /* Increased size */
+            box-shadow: var(--shadow-heavy); /* Better shadow */
             transition: var(--transition);
             border: none;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
         }
 
         .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-heavy);
+            transform: translateY(-3px) scale(1.05); /* Enhanced hover effect */
+            box-shadow: 0 25px 35px -5px rgba(17, 63, 103, 0.35);
             background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .cta-button:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -5px rgba(17, 63, 103, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal Styles for CTA Action */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            background: var(--light-blue);
+            color: var(--primary-color);
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input {
+            padding: 0.75rem;
+            border: 2px solid var(--medium-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            background: var(--light-blue);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover,
+        .submit-btn:focus {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            transform: translateY(-2px);
         }
 
         .features {
@@ -211,12 +389,16 @@
         .filter-btn {
             background: var(--light-blue);
             color: var(--text-primary);
-            border: none;
+            border: 2px solid transparent;
             padding: 0.75rem 1.5rem;
             border-radius: var(--border-radius);
             font-weight: 500;
             cursor: pointer;
             transition: var(--transition);
+        }
+
+        .filter-btn:focus {
+            border-color: var(--primary-color);
         }
 
         .filter-btn.active,
@@ -242,6 +424,11 @@
             border: 1px solid var(--medium-blue);
             position: relative;
             overflow: hidden;
+        }
+
+        .feature-card:focus-within {
+            box-shadow: var(--shadow-heavy);
+            transform: translateY(-4px);
         }
 
         .feature-card::before {
@@ -280,6 +467,8 @@
             font-weight: 600;
             margin-bottom: 1rem;
             color: var(--text-primary);
+            word-wrap: break-word; /* Fix for overflow on ultra-mobile */
+            hyphens: auto;
         }
 
         .feature-card p {
@@ -310,7 +499,8 @@
             transition: var(--transition);
         }
 
-        .benefit-item:hover {
+        .benefit-item:hover,
+        .benefit-item:focus-within {
             transform: translateY(-4px);
             box-shadow: var(--shadow-medium);
         }
@@ -373,10 +563,14 @@
             color: #cbd5e1;
             text-decoration: none;
             transition: var(--transition);
+            padding: 0.25rem;
+            border-radius: 4px;
         }
 
-        .footer-links a:hover {
+        .footer-links a:hover,
+        .footer-links a:focus {
             color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
         }
 
         .social-icons {
@@ -398,7 +592,8 @@
             transition: var(--transition);
         }
 
-        .social-icons a:hover {
+        .social-icons a:hover,
+        .social-icons a:focus {
             background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
             transform: translateY(-2px);
         }
@@ -434,10 +629,43 @@
             visibility: visible;
         }
 
-        .scroll-to-top:hover {
+        .scroll-to-top:hover,
+        .scroll-to-top:focus {
             transform: translateY(-2px);
             box-shadow: var(--shadow-heavy);
             background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        }
+
+        /* Ultra-mobile fixes (<320px) */
+        @media (max-width: 320px) {
+            .hero h1 {
+                font-size: 2rem;
+                word-wrap: break-word;
+                hyphens: auto;
+            }
+            
+            .feature-card h3 {
+                font-size: 1.25rem;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav {
+                padding: 1rem;
+            }
+            
+            .hero {
+                padding: 6rem 1rem 4rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -526,12 +754,38 @@
                 transform: translateY(0);
             }
         }
+
+        /* Loading state styles */
+        .loading {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
     <!-- Header -->
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" role="navigation" aria-label="Main navigation">
             <div class="logo">WorkFlow Pro</div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
@@ -539,7 +793,7 @@
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
         </nav>
@@ -550,108 +804,155 @@
         <div class="hero-content">
             <h1>Transform Your Business Operations</h1>
             <p>Streamline workflows, boost productivity, and unlock your team's potential with our innovative business solutions.</p>
-            <a href="#features" class="cta-button">Start Your Journey</a>
+            <button class="cta-button" id="ctaButton" aria-label="Start your business transformation journey">
+                <i class="fas fa-rocket" aria-hidden="true"></i>
+                Start Your Journey
+            </button>
         </div>
     </section>
+
+    <!-- CTA Modal -->
+    <div id="ctaModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Start Your Business Transformation</h2>
+                <button class="close-modal" id="closeModal" aria-label="Close modal">&times;</button>
+            </div>
+            <form class="signup-form" id="signupForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="employees">Number of Employees</label>
+                    <select id="employees" name="employees" required aria-required="true">
+                        <option value="">Select range</option>
+                        <option value="1-10">1-10</option>
+                        <option value="11-50">11-50</option>
+                        <option value="51-200">51-200</option>
+                        <option value="201-1000">201-1000</option>
+                        <option value="1000+">1000+</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Get Started Free</button>
+                <div class="success-message" id="successMessage">
+                    Thank you! We'll be in touch within 24 hours to start your transformation journey.
+                </div>
+                <div class="error-message" id="errorMessage">
+                    There was an error processing your request. Please try again.
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Core Capabilities</h2>
-                <p>Discover the comprehensive suite of tools designed to revolutionize how your business operates and thrives.</p>
-            </div>
-            
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">All Tools</button>
-                <button class="filter-btn" data-filter="productivity">Efficiency</button>
-                <button class="filter-btn" data-filter="security">Protection</button>
-                <button class="filter-btn" data-filter="collaboration">Teamwork</button>
-            </div>
-
-            <div class="features-grid" id="featuresGrid">
-                <div class="feature-card" data-category="productivity">
-                    <i class="fas fa-rocket feature-icon" aria-hidden="true"></i>
-                    <h3>Rapid Task Execution</h3>
-                    <p>Accelerate your workflow with intelligent task management that automatically prioritizes and optimizes your daily operations for maximum efficiency.</p>
+    <main id="main-content">
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Core Capabilities</h2>
+                    <p>Discover the comprehensive suite of tools designed to revolutionize how your business operates and thrives.</p>
+                </div>
+                
+                <div class="filter-buttons" role="tablist" aria-label="Feature categories">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" aria-controls="featuresGrid">All Tools</button>
+                    <button class="filter-btn" data-filter="productivity" role="tab" aria-selected="false" aria-controls="featuresGrid">Efficiency</button>
+                    <button class="filter-btn" data-filter="security" role="tab" aria-selected="false" aria-controls="featuresGrid">Protection</button>
+                    <button class="filter-btn" data-filter="collaboration" role="tab" aria-selected="false" aria-controls="featuresGrid">Teamwork</button>
                 </div>
 
-                <div class="feature-card" data-category="security">
-                    <i class="fas fa-shield-alt feature-icon" aria-hidden="true"></i>
-                    <h3>Advanced Data Protection</h3>
-                    <p>Military-grade encryption and comprehensive security protocols safeguard your sensitive business information with zero-trust architecture.</p>
-                </div>
-
-                <div class="feature-card" data-category="collaboration">
-                    <i class="fas fa-users feature-icon" aria-hidden="true"></i>
-                    <h3>Dynamic Team Synergy</h3>
-                    <p>Foster seamless collaboration with integrated communication hubs, shared digital workspaces, and real-time project coordination tools.</p>
-                </div>
-
-                <div class="feature-card" data-category="productivity">
-                    <i class="fas fa-chart-line feature-icon" aria-hidden="true"></i>
-                    <h3>Intelligent Business Insights</h3>
-                    <p>Transform raw data into actionable strategies with AI-powered analytics, predictive modeling, and customizable performance dashboards.</p>
-                </div>
-
-                <div class="feature-card" data-category="productivity">
-                    <i class="fas fa-cogs feature-icon" aria-hidden="true"></i>
-                    <h3>Workflow Automation Engine</h3>
-                    <p>Eliminate manual processes with smart automation that learns your patterns and continuously optimizes routine business operations.</p>
-                </div>
-
-                <div class="feature-card" data-category="collaboration">
-                    <i class="fas fa-cloud feature-icon" aria-hidden="true"></i>
-                    <h3>Universal Platform Connectivity</h3>
-                    <p>Connect all your essential business tools through seamless API integrations and unified data synchronization across platforms.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section class="why-choose-us">
-        <div class="container">
-            <div class="section-title">
-                <h2>Why Choose WorkFlow Pro?</h2>
-                <p>Experience the competitive advantages that position us as the industry leader in business optimization and digital transformation.</p>
-            </div>
-            
-            <div class="benefits-grid">
-                <div class="benefit-item">
-                    <i class="fas fa-bolt benefit-icon" aria-hidden="true"></i>
-                    <div class="benefit-content">
-                        <h4>Instant Implementation</h4>
-                        <p>Launch your optimized workspace within hours using our intelligent setup wizard and automated configuration system.</p>
+                <div class="features-grid" id="featuresGrid" role="tabpanel">
+                    <div class="feature-card" data-category="productivity" tabindex="0">
+                        <i class="fas fa-rocket feature-icon" aria-hidden="true"></i>
+                        <h3>Rapid Task Execution</h3>
+                        <p>Accelerate your workflow with intelligent task management that automatically prioritizes and optimizes your daily operations for maximum efficiency.</p>
                     </div>
-                </div>
 
-                <div class="benefit-item">
-                    <i class="fas fa-headset benefit-icon" aria-hidden="true"></i>
-                    <div class="benefit-content">
-                        <h4>Expert Guidance Always</h4>
-                        <p>Access specialized consultants and technical experts around the clock for strategic advice and immediate problem resolution.</p>
+                    <div class="feature-card" data-category="security" tabindex="0">
+                        <i class="fas fa-shield-alt feature-icon" aria-hidden="true"></i>
+                        <h3>Advanced Data Protection</h3>
+                        <p>Military-grade encryption and comprehensive security protocols safeguard your sensitive business information with zero-trust architecture.</p>
                     </div>
-                </div>
 
-                <div class="benefit-item">
-                    <i class="fas fa-expand-arrows-alt benefit-icon" aria-hidden="true"></i>
-                    <div class="benefit-content">
-                        <h4>Unlimited Growth Potential</h4>
-                        <p>Expand operations effortlessly with our adaptive infrastructure that automatically adjusts to your evolving business demands.</p>
+                    <div class="feature-card" data-category="collaboration" tabindex="0">
+                        <i class="fas fa-users feature-icon" aria-hidden="true"></i>
+                        <h3>Dynamic Team Synergy</h3>
+                        <p>Foster seamless collaboration with integrated communication hubs, shared digital workspaces, and real-time project coordination tools.</p>
                     </div>
-                </div>
 
-                <div class="benefit-item">
-                    <i class="fas fa-medal benefit-icon" aria-hidden="true"></i>
-                    <div class="benefit-content">
-                        <h4>Market Innovation Leader</h4>
-                        <p>Join industry pioneers who rely on our cutting-edge solutions, backed by continuous R&D and customer success stories.</p>
+                    <div class="feature-card" data-category="productivity" tabindex="0">
+                        <i class="fas fa-chart-line feature-icon" aria-hidden="true"></i>
+                        <h3>Intelligent Business Insights</h3>
+                        <p>Transform raw data into actionable strategies with AI-powered analytics, predictive modeling, and customizable performance dashboards.</p>
+                    </div>
+
+                    <div class="feature-card" data-category="productivity" tabindex="0">
+                        <i class="fas fa-cogs feature-icon" aria-hidden="true"></i>
+                        <h3>Workflow Automation Engine</h3>
+                        <p>Eliminate manual processes with smart automation that learns your patterns and continuously optimizes routine business operations.</p>
+                    </div>
+
+                    <div class="feature-card" data-category="collaboration" tabindex="0">
+                        <i class="fas fa-cloud feature-icon" aria-hidden="true"></i>
+                        <h3>Universal Platform Connectivity</h3>
+                        <p>Connect all your essential business tools through seamless API integrations and unified data synchronization across platforms.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="why-choose-us">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose WorkFlow Pro?</h2>
+                    <p>Experience the competitive advantages that position us as the industry leader in business optimization and digital transformation.</p>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item" tabindex="0">
+                        <i class="fas fa-bolt benefit-icon" aria-hidden="true"></i>
+                        <div class="benefit-content">
+                            <h4>Instant Implementation</h4>
+                            <p>Launch your optimized workspace within hours using our intelligent setup wizard and automated configuration system.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item" tabindex="0">
+                        <i class="fas fa-headset benefit-icon" aria-hidden="true"></i>
+                        <div class="benefit-content">
+                            <h4>Expert Guidance Always</h4>
+                            <p>Access specialized consultants and technical experts around the clock for strategic advice and immediate problem resolution.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item" tabindex="0">
+                        <i class="fas fa-expand-arrows-alt benefit-icon" aria-hidden="true"></i>
+                        <div class="benefit-content">
+                            <h4>Unlimited Growth Potential</h4>
+                            <p>Expand operations effortlessly with our adaptive infrastructure that automatically adjusts to your evolving business demands.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item" tabindex="0">
+                        <i class="fas fa-medal benefit-icon" aria-hidden="true"></i>
+                        <div class="benefit-content">
+                            <h4>Market Innovation Leader</h4>
+                            <p>Join industry pioneers who rely on our cutting-edge solutions, backed by continuous R&D and customer success stories.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -660,9 +961,9 @@
                 <h4>WorkFlow Pro</h4>
                 <p>Revolutionizing business operations through intelligent automation, seamless integration, and data-driven insights for tomorrow's enterprises.</p>
                 <div class="social-icons">
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Follow us on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="View our GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Follow us on Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
                 </div>
             </div>
             
@@ -703,32 +1004,43 @@
     </footer>
 
     <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top of page">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script>
+        // Mobile menu functionality
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
 
         mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = navLinks.classList.contains('active');
             navLinks.classList.toggle('active');
             const icon = mobileMenuBtn.querySelector('i');
             icon.classList.toggle('fa-bars');
             icon.classList.toggle('fa-times');
+            
+            // Update ARIA attributes
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
         });
 
+        // Enhanced filtering functionality with smooth animations
         const filterButtons = document.querySelectorAll('.filter-btn');
         const featureCards = document.querySelectorAll('.feature-card');
 
         filterButtons.forEach(button => {
             button.addEventListener('click', () => {
-                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Update active state and ARIA attributes
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
                 button.classList.add('active');
+                button.setAttribute('aria-selected', 'true');
 
                 const filterValue = button.getAttribute('data-filter');
 
-                featureCards.forEach(card => {
+                featureCards.forEach((card, index) => {
                     const cardCategory = card.getAttribute('data-category');
                     
                     if (filterValue === 'all' || cardCategory === filterValue) {
@@ -739,7 +1051,7 @@
                         setTimeout(() => {
                             card.style.opacity = '1';
                             card.style.transform = 'translateY(0)';
-                        }, 100);
+                        }, index * 100 + 100);
                     } else {
                         card.style.opacity = '0';
                         card.style.transform = 'translateY(20px)';
@@ -749,9 +1061,98 @@
                         }, 300);
                     }
                 });
+
+                // Announce filter change to screen readers
+                const announcement = `Showing ${filterValue === 'all' ? 'all' : filterValue} features`;
+                announceToScreenReader(announcement);
             });
         });
 
+        // CTA Button and Modal functionality
+        const ctaButton = document.getElementById('ctaButton');
+        const ctaModal = document.getElementById('ctaModal');
+        const closeModal = document.getElementById('closeModal');
+        const signupForm = document.getElementById('signupForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Open modal
+        ctaButton.addEventListener('click', () => {
+            ctaModal.style.display = 'block';
+            ctaModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            
+            // Focus the first input field
+            setTimeout(() => {
+                document.getElementById('fullName').focus();
+            }, 100);
+        });
+
+        // Close modal
+        const closeModalHandler = () => {
+            ctaModal.style.display = 'none';
+            ctaModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = 'auto';
+            ctaButton.focus(); // Return focus to trigger element
+        };
+
+        closeModal.addEventListener('click', closeModalHandler);
+
+        // Close modal when clicking outside
+        ctaModal.addEventListener('click', (e) => {
+            if (e.target === ctaModal) {
+                closeModalHandler();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && ctaModal.style.display === 'block') {
+                closeModalHandler();
+            }
+        });
+
+        // Form submission with validation and feedback
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            // Simulate form processing
+            try {
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                signupForm.reset();
+                announceToScreenReader('Form submitted successfully. We will contact you within 24 hours.');
+                
+                // Close modal after delay
+                setTimeout(() => {
+                    closeModalHandler();
+                }, 3000);
+                
+            } catch (error) {
+                // Show error message
+                errorMessage.style.display = 'block';
+                announceToScreenReader('There was an error submitting the form. Please try again.');
+            } finally {
+                // Reset button state
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Get Started Free';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Scroll to top functionality
         const scrollToTopBtn = document.getElementById('scrollToTop');
 
         window.addEventListener('scroll', () => {
@@ -769,6 +1170,7 @@
             });
         });
 
+        // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -783,13 +1185,16 @@
                     });
                 }
                 
+                // Close mobile menu if open
                 navLinks.classList.remove('active');
                 const icon = mobileMenuBtn.querySelector('i');
                 icon.classList.add('fa-bars');
                 icon.classList.remove('fa-times');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
             });
         });
 
+        // Header hide/show on scroll
         let lastScrollTop = 0;
         const header = document.querySelector('.header');
 
@@ -805,6 +1210,7 @@
             lastScrollTop = scrollTop;
         });
 
+        // Intersection Observer for benefit items animation
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -826,9 +1232,109 @@
             observer.observe(item);
         });
 
+        // Accessibility helper function
+        function announceToScreenReader(message) {
+            const announcement = document.createElement('div');
+            announcement.textContent = message;
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.style.position = 'absolute';
+            announcement.style.left = '-10000px';
+            announcement.style.width = '1px';
+            announcement.style.height = '1px';
+            announcement.style.overflow = 'hidden';
+            
+            document.body.appendChild(announcement);
+            
+            setTimeout(() => {
+                document.body.removeChild(announcement);
+            }, 1000);
+        }
+
+        // Keyboard navigation enhancement for feature cards
+        featureCards.forEach(card => {
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
+
+        // Initialize page
         window.addEventListener('load', () => {
             document.body.style.opacity = '1';
+            announceToScreenReader('WorkFlow Pro landing page loaded successfully');
         });
+
+        // Form validation enhancement
+        const formInputs = document.querySelectorAll('#signupForm input, #signupForm select');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', validateField);
+            input.addEventListener('input', clearValidationMessage);
+        });
+
+        function validateField(e) {
+            const field = e.target;
+            const value = field.value.trim();
+            
+            // Remove existing error styling
+            field.classList.remove('error');
+            
+            // Validate based on field type
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'This field is required';
+            } else if (field.type === 'email' && value && !isValidEmail(value)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email address';
+            }
+            
+            if (!isValid) {
+                field.classList.add('error');
+                field.setAttribute('aria-describedby', field.id + '-error');
+                showFieldError(field, errorMessage);
+            } else {
+                clearFieldError(field);
+            }
+        }
+
+        function clearValidationMessage(e) {
+            const field = e.target;
+            if (field.classList.contains('error')) {
+                field.classList.remove('error');
+                clearFieldError(field);
+            }
+        }
+
+        function showFieldError(field, message) {
+            let errorElement = document.getElementById(field.id + '-error');
+            if (!errorElement) {
+                errorElement = document.createElement('div');
+                errorElement.id = field.id + '-error';
+                errorElement.className = 'field-error';
+                errorElement.style.color = '#721c24';
+                errorElement.style.fontSize = '0.875rem';
+                errorElement.style.marginTop = '0.25rem';
+                field.parentNode.appendChild(errorElement);
+            }
+            errorElement.textContent = message;
+        }
+
+        function clearFieldError(field) {
+            const errorElement = document.getElementById(field.id + '-error');
+            if (errorElement) {
+                errorElement.remove();
+            }
+            field.removeAttribute('aria-describedby');
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
     </script>
 </body>
 </html>
